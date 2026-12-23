@@ -100,7 +100,6 @@ async function worker(input) {
     peer = new PiProcess({ cwd: input.executionCwd, command: input.piCommand ?? 'pi',
       args: ['--approve', '--session-dir', directory, '--session', file, ...(input.task.model ? ['--model', input.task.model] : []), ...(input.task.thinking ? ['--thinking', input.task.thinking] : []),
         ...(input.task.tools ? ['--tools', input.task.tools] : []), ...(input.task.exclude_tools ? ['--exclude-tools', input.task.exclude_tools] : []),
-        ...(input.task.soul === 'none' ? ['--soul', 'none'] : []),
         '-e', fileURLToPath(new URL('./task-runtime.js', import.meta.url)), '--scheduled-task', input.task.path,
         '--task-owner', input.task.user.id, '--task-name', input.task.name, ...(input.configPath ? ['--subconscious-config', input.configPath] : [])],
       env: { ...process.env, PI_CODING_AGENT_DIR: input.agentDir }, onEvent: event => {

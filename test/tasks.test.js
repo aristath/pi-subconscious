@@ -30,9 +30,8 @@ test('task headers support both modes, session choices, fixed intervals and cale
   assert.equal(taskHeader(header()).quiet_window, undefined);
   assert.equal(taskHeader(header('5m','inference').replace('@mode inference','@mode inference\n * @model example/models/chat')).model,'example/models/chat');
   assert.throws(()=>taskHeader(header('5m','inference').replace('@mode inference','@mode inference\n * @model incomplete')),/@model/);
-  assert.equal(taskHeader(header('5m','inference').replace('@mode inference','@mode inference\n * @soul none')).soul,'none');
-  assert.equal(taskHeader(header()).soul,undefined);
-  assert.throws(()=>taskHeader(header('5m','inference').replace('@mode inference','@mode inference\n * @soul unknown')),/@soul/);
+  assert.equal(taskHeader(header('5m','inference')).soul,undefined);
+  assert.throws(()=>taskHeader(header('5m','inference').replace('@mode inference','@mode inference\n * @soul none')),/@soul/);
   assert.equal(taskHeader(header('5m','inference').replace('@mode inference','@mode inference\n * @thinking low')).thinking,'low');
   assert.equal(taskHeader(header()).thinking,undefined);
   assert.throws(()=>taskHeader(header('5m','inference').replace('@mode inference','@mode inference\n * @thinking turbo')),/@thinking/);

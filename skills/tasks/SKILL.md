@@ -89,11 +89,9 @@ This selects the model on every run, including a continued session, without
 changing shared or profile defaults. Omit it for Pi's normal default/resume
 behavior. Deterministic tasks do not call a model.
 
-Use `@soul none` in an inference task header to run without SOUL content,
-SOUL instructions, or SOUL tools. This requires pi-modular-soul with
-`--soul none` support and applies to both fresh and continued task sessions.
-Other Pi instructions and tools still apply. Omit the header for normal SOUL
-loading from the execution profile.
+Identity documents load through Pi itself, for fresh and continued task
+sessions alike. No header option selects or disables them; every run sees the
+execution profile's own documents and tools.
 
 Add `@thinking <level>` to an inference task header to set the reasoning level
 for every run: `off`, `minimal`, `low`, `medium`, `high`, `xhigh`, or `max`.
